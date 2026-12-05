@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SESI SENAI AWARDS 2026 | Os Melhores do Ano</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090a0f;
+      --bg-card: #12151e;
+      --bg-hover: #1b202e;
+      --gold: #d4af37;
+      --gold-light: #f3d266;
+      --gold-dark: #aa8222;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border: #232838;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #landing-view {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(2rem, 6vh, 4.5rem) 1.5rem;
+      background-color: #050508;
+      background-image: url('fundo.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 5, 8, 0.78) 0%, rgba(5, 5, 8, 0.25) 45%, rgba(5, 5, 8, 0.88) 100%);
+      z-index: 1;
+    }
+
+    .dramatic-curtain {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #0d0f17 0%, #000000 100%);
+      z-index: 3;
+      pointer-events: none;
+      animation: curtainFadeOut 1.4s ease-in-out 2.8s forwards;
+    }
+
+    .dramatic-intro {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 90%;
+      max-width: 850px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: clamp(2px, 0.6vw, 5px);
+      text-transform: uppercase;
+      color: #f8fafc;
+      text-shadow: 0 0 25px rgba(212, 175, 55, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      animation: dramaticSequence 3.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .landing-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: clamp(0.5rem, 3vh, 2rem);
+      opacity: 0;
+      animation: titleReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 3.1s forwards;
+    }
+
+    .landing-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.6rem, 8.5vw, 5.8rem);
+      font-weight: 900;
+      letter-spacing: clamp(2px, 0.8vw, 8px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 52%, #fbf5b7 78%, #aa771c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.95));
+    }
+
+    .landing-divider {
+      width: clamp(140px, 35vw, 280px);
+      height: 2px;
+      margin: 1rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .menu-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 580px;
+      margin-bottom: clamp(1rem, 4vh, 2.5rem);
+      opacity: 0;
+      animation: buttonsReveal 1s ease-out 3.8s forwards;
+    }
+
+    @media (min-width: 640px) {
+      .menu-container { flex-direction: row; justify-content: center; gap: 24px; }
+    }
+
+    .btn-marte {
+      flex: 1;
+      width: 100%;
+      padding: clamp(18px, 2.5vh, 24px) 28px;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-marte:hover {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(170, 119, 28, 0.55));
+      border-color: var(--gold-light);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(212, 175, 55, 0.35);
+      color: #ffffff;
+    }
+
+    .btn-marte:active { transform: translateY(0) scale(0.98); }
+
+    @keyframes dramaticSequence {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); letter-spacing: 1px; }
+      25% { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: clamp(2px, 0.6vw, 5px); }
+      75% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08); visibility: hidden; }
+    }
+
+    @keyframes curtainFadeOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+    @keyframes titleReveal { from { opacity: 0; transform: scale(0.9) translateY(-10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes buttonsReveal { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    #voting-app { display: none; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5% 1.8rem;
+      text-align: center;
+      background: #000000;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-trocar-unidade {
+      align-self: flex-start;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    @media (min-width: 900px) {
+      .btn-trocar-unidade { position: absolute; top: 1.5rem; left: 5%; margin-bottom: 0; }
+    }
+
+    .btn-trocar-unidade:hover { border-color: var(--gold); color: var(--gold); }
+
+    .trophy-banner {
+      max-width: 900px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 1rem;
+      display: block;
+      border-radius: 12px;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 98%);
+      mask-image: radial-gradient(ellipse at center, black 60%, transparent 98%);
+    }
+
+    .award-badge {
+      color: var(--gold);
+      font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4.5vw, 3rem);
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff, var(--gold-light), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.5rem) 5%; }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      line-height: 1.5;
+    }
+
+    .categories-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+    @media (min-width: 600px) { .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+    @media (min-width: 992px) { .categories-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 185px;
+    }
+
+    .cat-card:hover { border-color: var(--gold); background: var(--bg-hover); transform: translateY(-4px); }
+    .cat-num { font-size: 0.75rem; color: var(--gold); font-weight: 800; letter-spacing: 1.5px; }
+    .cat-title { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; line-height: 1.3; }
+    .cat-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; margin-top: 0.75rem; }
+
+    .cat-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .voted-badge {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    #nominees-view { display: none; }
+
+    .top-bar { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; }
+    @media (min-width: 768px) {
+      .top-bar { flex-direction: row; align-items: flex-start; }
+      .category-header-info { text-align: right; }
+    }
+
+    .category-header-info { max-width: 720px; text-align: left; }
+    .current-category-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.45; margin-top: 0.4rem; }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-back:hover { border-color: var(--gold); color: var(--gold); }
+
+    .search-wrapper { margin-bottom: 1.8rem; }
+    .search-input {
+      width: 100%;
+      max-width: 480px;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .nominees-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    @media (min-width: 600px) { .nominees-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; } }
+
+    .nominee-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .nominee-card:hover { transform: translateY(-4px); border-color: var(--gold); background: var(--bg-hover); }
+
+    .nominee-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .nominee-name { font-size: 0.92rem; font-weight: 800; line-height: 1.35; margin-bottom: 0.35rem; color: #fff; }
+    .nominee-sub { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    .btn-vote {
+      width: 100%;
+      padding: 0.72rem;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.82rem;
+      transition: background 0.2s;
+    }
+    .btn-vote:hover { background: var(--gold-light); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: clamp(1.4rem, 4vw, 2rem);
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.3rem; }
+    .modal-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.5; }
+
+    .modal-input {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #090a0f;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--gold); }
+
+    .modal-actions { display: flex; gap: 0.8rem; }
+    .btn-cancel, .btn-confirm { flex: 1; padding: 0.85rem; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    .btn-cancel { background: transparent; border: 1px solid var(--border); color: #fff; font-weight: 600; }
+    .btn-confirm { background: var(--gold); border: none; color: #000; font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <div id="landing-view">
+    <div class="overlay"></div>
+    <div class="dramatic-curtain"></div>
+
+    <div class="dramatic-intro">
+      O maior evento corporativo de todos os tempos
+    </div>
+
+    <div class="landing-header">
+      <h1 class="landing-title">SESI SENAI AWARDS 2026</h1>
+      <div class="landing-divider"></div>
+    </div>
+
+    <div class="menu-container">
+      <button class="btn-marte" onclick="iniciarVotacao('SESI')">Voto SESI</button>
+      <button class="btn-marte" onclick="iniciarVotacao('SENAI')">Voto SENAI</button>
+    </div>
+  </div>
+
+  <div id="voting-app">
+    <header>
+      <button class="btn-trocar-unidade" onclick="voltarInicio()">← Trocar Unidade</button>
+      <img 
+        id="trophy-banner"
+        src="banner.jpg"
+        alt="Troféus SENAI e SESI - Os Melhores do Ano" 
+        class="trophy-banner"
+      />
+      <span class="award-badge" id="unidade-badge">Edição Oficial 2026</span>
+      <h1>OS MELHORES DO ANO</h1>
+    </header>
+
+    <div class="container">
+      <div id="categories-view">
+        <p class="subtitle">Selecione uma categoria abaixo para escolher seu indicado e registrar seu voto.</p>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+
+      <div id="nominees-view">
+        <div class="top-bar">
+          <button class="btn-back" onclick="voltarCategorias()">← Todas as Categorias</button>
+          <div class="category-header-info">
+            <h2 id="current-category-title" style="color: var(--gold); text-transform: uppercase;"></h2>
+            <p id="current-category-desc" class="current-category-desc"></p>
+          </div>
+        </div>
+        <div class="search-wrapper">
+          <input type="text" id="search-nominee" class="search-input" placeholder="🔍 Buscar nome do indicado..." oninput="filtrarIndicados()" />
+        </div>
+        <div class="nominees-grid" id="nominees-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="vote-modal">
+    <div class="modal-box">
+      <h3>Confirmar Voto</h3>
+      <p id="modal-desc">Você escolheu: <br><strong style="color: #fff;"></strong></p>
+      <input type="text" id="voter-name" class="modal-input" placeholder="Digite seu nome completo..." />
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-confirm" id="btn-submit-vote" onclick="confirmarVoto()">Votar Agora</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbzlS20cYJSpG0v617pYKJZWNS8SbB2IMXKYEYvMSTVTsA5ilitA9kBntV5K_lRAjdTKUw/exec';
+
+    const listaCategorias = [
+      {
+        titulo: 'Espírito de Equipe',
+        descricao: 'Aquela pessoa que está sempre pronta para ajudar, resolver um imprevisto ou dar apoio a qualquer setor, não importa a função.'
+      },
+      {
+        titulo: 'Alto Astral',
+        descricao: 'Quem chega dando bom dia animado, levanta o moral da equipe nos dias difíceis e espalha simpatia pelos corredores.'
+      },
+      {
+        titulo: 'Mestre da Paciência',
+        descricao: 'Quem mantém a serenidade nos momentos de correria, resolve conflitos com sabedoria e transmite paz.'
+      },
+      {
+        titulo: 'Olho de Águia',
+        descricao: 'Quem percebe tudo o que acontece, cuida da segurança, da organização ou dos pequenos detalhes que fazem a rotina funcionar bem.'
+      },
+      {
+        titulo: 'Inspiração do Ano',
+        descricao: 'O profissional que é um exemplo de dedicação, carinho e comprometimento com o ambiente escolar como um todo.'
+      }
+    ];
+
+    const indicadosPorUnidade = {
+      SENAI: [
+        "ADRIANO EDGAR", "ALAN RODRIGUES", "ALMIR FERREIRA", "ALVARO FILHO",
+        "DELSON RIBEIRO", "DIEGO PINHEIRO", "IVANEDE SOUSA", "JAIRO MESSIAS",
+        "JOÃO LEONARDO", "JOAO RUI", "JONIEL SILVA", "JORGE ALEX PARDAUIL",
+        "JOSE MILTON", "JOSE SANTIAGO", "MARCIO MACIEL", "NADILSON SOUSA",
+        "PATRÍCIA BENTES", "RAIMUNDO GLEISSOM", "SUELEN LOPES", "VANEZA FIGUEIREDO",
+        "WILK REIS"
+      ],
+      SESI: [
+        "ALANA CAROLINA", "ALCIONE AMORIM", "ANA CRISTINA", "ANTONIA SILVIA",
+        "ANTONILDA LIMA", "CARLOS JOHNY", "CLEICIANE NUNES", "DANIELE SILVA",
+        "DANILO RAMALHO", "DOUGLAS SOUSA", "ELEILSON VIEIRA", "ELLEN ROSEVANE",
+        "FRANCIELLE ARAÚJO", "FRANCO BALTAZAR", "GERFISON SENA", "IGOR AVIZ",
+        "JANÚBIA GUIMARÃES", "JAYNE FEITOSA", "JESSICA NATALIA", "JULIANA CASTILHO",
+        "JULIANA NASCIMENTO", "LENA PATRÍCIA", "LUCAS VINICIUS", "LUCIANA BARROS",
+        "LUIS EDUARDO", "MÁRCIO JOSÉ", "MARIA RISOLEIDE", "MAURO ROBERTO",
+        "MILENE CAROLINE", "PAULO ALEXANDRE", "RAYANA SUED", "RAYNARA REIS",
+        "RENATO ALVES", "SAYMON MIRANDA", "TAMIRES REGINA", "THAISE DE CÁSSIA",
+        "THAYARA PINHEIRO", "THIAGO CORREA", "WESLEM GONÇALVES", "WILSON JUNIOR"
+      ]
+    };
+    let unidadeAtual = null;
+    let categoriaAtual = null;
+    let indicadoSelecionado = null;
+    let votosRegistrados = {};
+
+    function obterIniciais(nome) {
+      const partes = nome.trim().split(' ');
+      if (partes.length === 1) return partes[0].substring(0, 2);
+      return partes[0][0] + partes[partes.length - 1][0];
+    }
+
+    function iniciarVotacao(unidade) {
+      unidadeAtual = unidade;
+      document.getElementById('landing-view').style.display = 'none';
+      document.getElementById('voting-app').style.display = 'block';
+      document.getElementById('unidade-badge').innerText = `Votação Oficial ${unidade} • Edição 2026`;
+      voltarCategorias();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function voltarInicio() {
+      document.getElementById('voting-app').style.display = 'none';
+      document.getElementById('landing-view').style.display = 'flex';
+    }
+
+    function renderCategorias() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = '';
+      const totalIndicados = indicadosPorUnidade[unidadeAtual].length;
+      listaCategorias.forEach((cat, index) => {
+        const chaveVoto = `${unidadeAtual}|${cat.titulo}`;
+        const jaVotou = votosRegistrados[chaveVoto];
+        const card = document.createElement('div');
+        card.className = 'cat-card';
+        card.onclick = () => abrirCategoria(cat);
+        card.innerHTML = `
+          <div>
+            <span class="cat-num">CATEGORIA ${String(index + 1).padStart(2, '0')} • ${unidadeAtual}</span>
+            <h3 class="cat-title">${cat.titulo}</h3>
+            <p class="cat-desc"><strong style="color: var(--gold-light);">O que reconhece:</strong> ${cat.descricao}</p>
+          </div>
+          <div class="cat-status">
+            <span>${totalIndicados} indicados</span>
+            ${jaVotou ? `<span class="voted-badge">✓ Votado</span>` : `<span style="color: var(--gold); font-weight: 700;">Votar →</span>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderListaIndicados(lista) {
+      const grid = document.getElementById('nominees-grid');
+      grid.innerHTML = '';
+      if (lista.length === 0) {
+        grid.innerHTML = '<p style="color: var(--text-muted); grid-column: 1/-1;">Nenhum indicado encontrado com esse nome.</p>';
+        return;
+      }
+      lista.forEach(nome => {
+        const card = document.createElement('div');
+        card.className = 'nominee-card';
+        card.innerHTML = `
+          <div class="nominee-avatar">${obterIniciais(nome)}</div>
+          <div>
+            <div class="nominee-name">${nome}</div>
+            <div class="nominee-sub">Indicado ${unidadeAtual}</div>
+          </div>
+          <button class="btn-vote" onclick="abrirModal('${nome}')">Votar</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrarIndicados() {
+      const termo = document.getElementById('search-nominee').value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const filtrados = indicadosPorUnidade[unidadeAtual].filter(nome => {
+        const nomeNormalizado = nome
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+        return nomeNormalizado.includes(termo);
+      });
+      renderListaIndicados(filtrados);
+    }
+
+    function abrirCategoria(cat) {
+      categoriaAtual = cat.titulo;
+      document.getElementById('categories-view').style.display = 'none';
+      document.getElementById('nominees-view').style.display = 'block';
+      document.getElementById('current-category-title').innerText = cat.titulo;
+      document.getElementById('current-category-desc').innerHTML = `<strong style="color: var(--gold-light);">O que reconhece:</strong> ${cat.descricao}`;
+      document.getElementById('search-nominee').value = '';
+      renderListaIndicados(indicadosPorUnidade[unidadeAtual]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function voltarCategorias() {
+      document.getElementById('nominees-view').style.display = 'none';
+      document.getElementById('categories-view').style.display = 'block';
+      renderCategorias();
+    }
+
+    function abrirModal(nomeIndicado) {
+      indicadoSelecionado = nomeIndicado;
+      document.querySelector('#modal-desc strong').innerText = `${nomeIndicado}\n(${categoriaAtual} - ${unidadeAtual})`;
+      document.getElementById('vote-modal').style.display = 'flex';
+      document.getElementById('voter-name').focus();
+    }
+
+    function fecharModal() {
+      document.getElementById('vote-modal').style.display = 'none';
+    }
+
+    function confirmarVoto() {
+      const nomeEleitor = document.getElementById('voter-name').value.trim();
+      if (!nomeEleitor) {
+        alert('Por favor, digite seu nome antes de confirmar o voto.');
+        return;
+      }
+
+      if (!URL_SCRIPT || URL_SCRIPT.includes('COLE_AQUI')) {
+        alert('Configuração pendente: insira a URL do Google Apps Script no código.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-vote');
+      btn.innerText = 'Enviando...';
+      btn.disabled = true;
+
+      const payload = {
+        unidade: unidadeAtual,
+        eleitor: nomeEleitor,
+        categoria: categoriaAtual,
+        indicado: indicadoSelecionado
+      };
+
+      fetch(URL_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        btn.innerText = 'Votar Agora';
+        btn.disabled = false;
+        votosRegistrados[`${unidadeAtual}|${categoriaAtual}`] = indicadoSelecionado;
+        fecharModal();
+        alert(`Voto registrado com sucesso para ${indicadoSelecionado}!`);
+        voltarCategorias();
+      })
+      .catch((err) => {
+        btn.innerText = 'Votar Agora';
+        btn.disabled = false;
+        alert('Erro ao salvar voto: ' + err);
+      });
+    }
+  </script>
+</body>
+</html>
