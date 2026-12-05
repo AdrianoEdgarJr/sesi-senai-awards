@@ -12,9 +12,10 @@
       --bg-main: #090a0f;
       --bg-card: #12151e;
       --bg-hover: #1b202e;
-      --gold: #d4af37;
-      --gold-light: #f3d266;
-      --gold-dark: #aa8222;
+      --accent: #d4af37;
+      --accent-light: #f3d266;
+      --accent-dark: #aa8222;
+      --accent-rgb: 212, 175, 55;
       --text-main: #ffffff;
       --text-muted: #94a3b8;
       --border: #232838;
@@ -114,7 +115,7 @@
       width: clamp(140px, 35vw, 280px);
       height: 2px;
       margin: 1rem auto 0;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      background: linear-gradient(90deg, transparent, #f3d266, transparent);
     }
 
     .menu-container {
@@ -130,7 +131,6 @@
       opacity: 0;
       animation: buttonsReveal 1s ease-out 3.8s forwards;
     }
-
     @media (min-width: 640px) {
       .menu-container { flex-direction: row; justify-content: center; gap: 24px; }
     }
@@ -143,9 +143,7 @@
       font-weight: 800;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #f8fafc;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #ffffff;
       border-radius: 14px;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -154,12 +152,28 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
     }
 
-    .btn-marte:hover {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(170, 119, 28, 0.55));
-      border-color: var(--gold-light);
+    .btn-sesi {
+      background: rgba(82, 174, 50, 0.45);
+      border: 1px solid rgba(82, 174, 50, 0.75);
+    }
+
+    .btn-sesi:hover {
+      background: rgba(82, 174, 50, 0.75);
+      border-color: #76d455;
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 36px rgba(212, 175, 55, 0.35);
-      color: #ffffff;
+      box-shadow: 0 12px 36px rgba(82, 174, 50, 0.45);
+    }
+
+    .btn-senai {
+      background: rgba(232, 73, 16, 0.45);
+      border: 1px solid rgba(232, 73, 16, 0.75);
+    }
+
+    .btn-senai:hover {
+      background: rgba(232, 73, 16, 0.75);
+      border-color: #ff7340;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(232, 73, 16, 0.45);
     }
 
     .btn-marte:active { transform: translateY(0) scale(0.98); }
@@ -205,7 +219,7 @@
       .btn-trocar-unidade { position: absolute; top: 1.5rem; left: 5%; margin-bottom: 0; }
     }
 
-    .btn-trocar-unidade:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-trocar-unidade:hover { border-color: var(--accent); color: var(--accent); }
 
     .trophy-banner {
       max-width: 900px;
@@ -219,7 +233,7 @@
     }
 
     .award-badge {
-      color: var(--gold);
+      color: var(--accent);
       font-size: clamp(0.75rem, 1.8vw, 0.85rem);
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -232,7 +246,7 @@
       font-family: 'Cinzel', serif;
       font-size: clamp(1.6rem, 4.5vw, 3rem);
       letter-spacing: 2px;
-      background: linear-gradient(90deg, #fff, var(--gold-light), #fff);
+      background: linear-gradient(90deg, #fff, var(--accent-light), #fff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -264,8 +278,8 @@
       min-height: 185px;
     }
 
-    .cat-card:hover { border-color: var(--gold); background: var(--bg-hover); transform: translateY(-4px); }
-    .cat-num { font-size: 0.75rem; color: var(--gold); font-weight: 800; letter-spacing: 1.5px; }
+    .cat-card:hover { border-color: var(--accent); background: var(--bg-hover); transform: translateY(-4px); }
+    .cat-num { font-size: 0.75rem; color: var(--accent); font-weight: 800; letter-spacing: 1.5px; }
     .cat-title { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; line-height: 1.3; }
     .cat-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; margin-top: 0.75rem; }
 
@@ -282,14 +296,13 @@
     }
 
     .voted-badge {
-      background: rgba(212, 175, 55, 0.2);
-      color: var(--gold-light);
+      background: rgba(var(--accent-rgb), 0.2);
+      color: var(--accent-light);
       padding: 0.25rem 0.6rem;
       border-radius: 4px;
       font-weight: 700;
       font-size: 0.72rem;
     }
-
     #nominees-view { display: none; }
 
     .top-bar { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; }
@@ -311,7 +324,7 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .btn-back:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-back:hover { border-color: var(--accent); color: var(--accent); }
 
     .search-wrapper { margin-bottom: 1.8rem; }
     .search-input {
@@ -326,7 +339,7 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .search-input:focus { border-color: var(--gold); }
+    .search-input:focus { border-color: var(--accent); }
 
     .nominees-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
     @media (min-width: 600px) { .nominees-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; } }
@@ -343,15 +356,15 @@
       justify-content: space-between;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .nominee-card:hover { transform: translateY(-4px); border-color: var(--gold); background: var(--bg-hover); }
+    .nominee-card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--bg-hover); }
 
     .nominee-avatar {
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.05));
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.25), rgba(var(--accent-rgb), 0.05));
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -366,8 +379,8 @@
     .btn-vote {
       width: 100%;
       padding: 0.72rem;
-      background: var(--gold);
-      color: #000;
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 800;
       border: none;
       border-radius: 6px;
@@ -377,7 +390,7 @@
       font-size: 0.82rem;
       transition: background 0.2s;
     }
-    .btn-vote:hover { background: var(--gold-light); }
+    .btn-vote:hover { background: var(--accent-light); color: #000; }
 
     .modal-overlay {
       position: fixed;
@@ -392,14 +405,14 @@
 
     .modal-box {
       background: var(--bg-card);
-      border: 1px solid var(--gold);
+      border: 1px solid var(--accent);
       border-radius: 14px;
       padding: clamp(1.4rem, 4vw, 2rem);
       max-width: 440px;
       width: 100%;
       text-align: center;
     }
-    .modal-box h3 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.3rem; }
+    .modal-box h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.3rem; }
     .modal-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.5; }
 
     .modal-input {
@@ -413,12 +426,13 @@
       margin-bottom: 1rem;
       outline: none;
     }
-    .modal-input:focus { border-color: var(--gold); }
+    .modal-input:focus { border-color: var(--accent); }
 
     .modal-actions { display: flex; gap: 0.8rem; }
     .btn-cancel, .btn-confirm { flex: 1; padding: 0.85rem; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
     .btn-cancel { background: transparent; border: 1px solid var(--border); color: #fff; font-weight: 600; }
-    .btn-confirm { background: var(--gold); border: none; color: #000; font-weight: 800; }
+    .btn-confirm { background: var(--accent); border: none; color: #ffffff; font-weight: 800; }
+    .btn-confirm:hover { background: var(--accent-light); color: #000; }
   </style>
 </head>
 <body>
@@ -437,8 +451,8 @@
     </div>
 
     <div class="menu-container">
-      <button class="btn-marte" onclick="iniciarVotacao('SESI')">Voto SESI</button>
-      <button class="btn-marte" onclick="iniciarVotacao('SENAI')">Voto SENAI</button>
+      <button class="btn-marte btn-sesi" onclick="iniciarVotacao('SESI')">Voto SESI</button>
+      <button class="btn-marte btn-senai" onclick="iniciarVotacao('SENAI')">Voto SENAI</button>
     </div>
   </div>
 
@@ -465,7 +479,7 @@
         <div class="top-bar">
           <button class="btn-back" onclick="voltarCategorias()">← Todas as Categorias</button>
           <div class="category-header-info">
-            <h2 id="current-category-title" style="color: var(--gold); text-transform: uppercase;"></h2>
+            <h2 id="current-category-title" style="color: var(--accent); text-transform: uppercase;"></h2>
             <p id="current-category-desc" class="current-category-desc"></p>
           </div>
         </div>
@@ -489,7 +503,7 @@
     </div>
   </div>
   <script>
-    const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbzlS20cYJSpG0v617pYKJZWNS8SbB2IMXKYEYvMSTVTsA5ilitA9kBntV5K_lRAjdTKUw/exec';
+    const URL_SCRIPT = 'https://google.com';
 
     const listaCategorias = [
       {
@@ -536,6 +550,7 @@
         "THAYARA PINHEIRO", "THIAGO CORREA", "WESLEM GONÇALVES", "WILSON JUNIOR"
       ]
     };
+
     let unidadeAtual = null;
     let categoriaAtual = null;
     let indicadoSelecionado = null;
@@ -547,15 +562,30 @@
       return partes[0][0] + partes[partes.length - 1][0];
     }
 
+    function aplicarTemaUnidade(unidade) {
+      const root = document.documentElement;
+      if (unidade === 'SESI') {
+        root.style.setProperty('--accent', '#52ae32');
+        root.style.setProperty('--accent-light', '#76d455');
+        root.style.setProperty('--accent-dark', '#3b8222');
+        root.style.setProperty('--accent-rgb', '82, 174, 50');
+      } else if (unidade === 'SENAI') {
+        root.style.setProperty('--accent', '#e84910');
+        root.style.setProperty('--accent-light', '#ff7340');
+        root.style.setProperty('--accent-dark', '#b33407');
+        root.style.setProperty('--accent-rgb', '232, 73, 16');
+      }
+    }
+
     function iniciarVotacao(unidade) {
       unidadeAtual = unidade;
+      aplicarTemaUnidade(unidade);
       document.getElementById('landing-view').style.display = 'none';
       document.getElementById('voting-app').style.display = 'block';
       document.getElementById('unidade-badge').innerText = `Votação Oficial ${unidade} • Edição 2026`;
       voltarCategorias();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function voltarInicio() {
       document.getElementById('voting-app').style.display = 'none';
       document.getElementById('landing-view').style.display = 'flex';
@@ -575,11 +605,11 @@
           <div>
             <span class="cat-num">CATEGORIA ${String(index + 1).padStart(2, '0')} • ${unidadeAtual}</span>
             <h3 class="cat-title">${cat.titulo}</h3>
-            <p class="cat-desc"><strong style="color: var(--gold-light);">O que reconhece:</strong> ${cat.descricao}</p>
+            <p class="cat-desc"><strong style="color: var(--accent-light);">O que reconhece:</strong> ${cat.descricao}</p>
           </div>
           <div class="cat-status">
             <span>${totalIndicados} indicados</span>
-            ${jaVotou ? `<span class="voted-badge">✓ Votado</span>` : `<span style="color: var(--gold); font-weight: 700;">Votar →</span>`}
+            ${jaVotou ? `<span class="voted-badge">✓ Votado</span>` : `<span style="color: var(--accent); font-weight: 700;">Votar →</span>`}
           </div>
         `;
         grid.appendChild(card);
@@ -628,7 +658,7 @@
       document.getElementById('categories-view').style.display = 'none';
       document.getElementById('nominees-view').style.display = 'block';
       document.getElementById('current-category-title').innerText = cat.titulo;
-      document.getElementById('current-category-desc').innerHTML = `<strong style="color: var(--gold-light);">O que reconhece:</strong> ${cat.descricao}`;
+      document.getElementById('current-category-desc').innerHTML = `<strong style="color: var(--accent-light);">O que reconhece:</strong> ${cat.descricao}`;
       document.getElementById('search-nominee').value = '';
       renderListaIndicados(indicadosPorUnidade[unidadeAtual]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
