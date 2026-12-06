@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SESI SENAI AWARDS 2026 | Os Melhores do Ano</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-main: #090a0f;
@@ -45,13 +45,12 @@
       align-items: center;
       padding: clamp(2rem, 6vh, 4.5rem) 1.5rem;
       background-color: #050508;
-      background-image: url('fundo.png');
+      background-image: url('Fundo2.png');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       position: relative;
     }
-
     .overlay {
       position: absolute;
       inset: 0;
@@ -180,7 +179,6 @@
     }
 
     .btn-marte:active { transform: translateY(0) scale(0.98); }
-
     @keyframes dramaticSequence {
       0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); letter-spacing: 1px; }
       25% { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: clamp(2px, 0.6vw, 5px); }
@@ -285,7 +283,6 @@
     .cat-num { font-size: 0.75rem; color: var(--accent); font-weight: 800; letter-spacing: 1.5px; }
     .cat-title { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; line-height: 1.3; }
     .cat-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; margin-top: 0.75rem; }
-
     .cat-status {
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -498,7 +495,7 @@
       <button class="btn-trocar-unidade" onclick="voltarInicio()">← Trocar Unidade</button>
       <img 
         id="trophy-banner"
-        src="banner.jpg"
+        src="SESIdestaque.png"
         alt="Troféus SENAI e SESI - Os Melhores do Ano" 
         class="trophy-banner"
       />
@@ -626,19 +623,21 @@
 
     function aplicarTemaUnidade(unidade) {
       const root = document.documentElement;
+      const bannerImg = document.getElementById('trophy-banner');
       if (unidade === 'SESI') {
         root.style.setProperty('--accent', '#52ae32');
         root.style.setProperty('--accent-light', '#76d455');
         root.style.setProperty('--accent-dark', '#3b8222');
         root.style.setProperty('--accent-rgb', '82, 174, 50');
+        bannerImg.src = 'SESIdestaque.png';
       } else if (unidade === 'SENAI') {
         root.style.setProperty('--accent', '#e84910');
         root.style.setProperty('--accent-light', '#ff7340');
         root.style.setProperty('--accent-dark', '#b33407');
         root.style.setProperty('--accent-rgb', '232, 73, 16');
+        bannerImg.src = 'SENAIdestaque.png';
       }
     }
-
     function iniciarVotacao(unidade) {
       unidadeAtual = unidade;
       aplicarTemaUnidade(unidade);
