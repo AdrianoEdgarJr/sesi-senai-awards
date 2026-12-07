@@ -571,7 +571,7 @@
     <div class="dramatic-curtain" id="dramatic-curtain"></div>
 
     <div class="dramatic-intro" id="dramatic-text">
-      O maior evento corporativo de todos os tempos
+      "O maior evento corporativo de todos os tempos"
     </div>
 
     <div class="click-hint" id="click-hint">
@@ -665,7 +665,7 @@
     </div>
   </div>
   <script>
-    const URL_SCRIPT = 'https://google.com';
+    const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbxTAy4lPbNdvPtXtdb0cGeIxgBz1m1vSWxT4NWNBLkIRqPnkZvklOIKeTtYcAywXbYm/exec';
 
     const bgMusic = document.getElementById('bg-music');
     const btnAudio = document.getElementById('btn-audio');
@@ -974,7 +974,7 @@
       fetch(URL_SCRIPT, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
       .then(() => {
