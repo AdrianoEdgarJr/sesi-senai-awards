@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SESI SENAI AWARDS 2026 | Os Melhores do Ano</title>
+  <title>SESI SENAI AWARDS 2026 | Destaques do Ano</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -34,7 +34,6 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-
     #landing-view {
       min-height: 100vh;
       min-height: 100dvh;
@@ -50,7 +49,9 @@
       background-position: center;
       background-repeat: no-repeat;
       position: relative;
+      cursor: pointer;
     }
+
     .overlay {
       position: absolute;
       inset: 0;
@@ -64,7 +65,12 @@
       background: radial-gradient(circle at center, #0d0f17 0%, #000000 100%);
       z-index: 3;
       pointer-events: none;
-      animation: curtainFadeOut 1.4s ease-in-out 2.8s forwards;
+      transition: opacity 1.2s ease-in-out;
+    }
+
+    .dramatic-curtain.fade-out {
+      opacity: 0;
+      visibility: hidden;
     }
 
     .dramatic-intro {
@@ -81,12 +87,36 @@
       font-size: clamp(1.3rem, 4vw, 2.5rem);
       font-weight: 400;
       letter-spacing: clamp(2px, 0.6vw, 5px);
-      text-transform: none;
       color: #f8fafc;
       text-shadow: 0 0 25px rgba(212, 175, 55, 0.65);
       pointer-events: none;
       opacity: 0;
-      animation: dramaticSequence 3.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .dramatic-intro.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.02);
+    }
+
+    .click-hint {
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      color: var(--accent-light);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      animation: pulseHint 2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
     }
 
     .landing-header {
@@ -95,9 +125,14 @@
       text-align: center;
       margin-top: clamp(0.5rem, 3vh, 2rem);
       opacity: 0;
-      animation: titleReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 3.1s forwards;
+      transform: scale(0.92) translateY(-10px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    .landing-header.revealed {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
     .landing-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(3rem, 9.5vw, 6.8rem);
@@ -105,7 +140,6 @@
       font-style: italic;
       letter-spacing: clamp(1px, 0.5vw, 5px);
       line-height: 1.1;
-      text-transform: none;
       background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 52%, #fbf5b7 78%, #aa771c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -131,8 +165,17 @@
       max-width: 580px;
       margin-bottom: clamp(1rem, 4vh, 2.5rem);
       opacity: 0;
-      animation: buttonsReveal 1s ease-out 3.8s forwards;
+      transform: translateY(25px);
+      pointer-events: none;
+      transition: opacity 1s ease-out, transform 1s ease-out;
     }
+
+    .menu-container.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
     @media (min-width: 640px) {
       .menu-container { flex-direction: row; justify-content: center; gap: 24px; }
     }
@@ -179,16 +222,7 @@
     }
 
     .btn-marte:active { transform: translateY(0) scale(0.98); }
-    @keyframes dramaticSequence {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92); letter-spacing: 1px; }
-      25% { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: clamp(2px, 0.6vw, 5px); }
-      75% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.08); visibility: hidden; }
-    }
 
-    @keyframes curtainFadeOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
-    @keyframes titleReveal { from { opacity: 0; transform: scale(0.9) translateY(-10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    @keyframes buttonsReveal { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
     #voting-app { display: none; }
 
     header {
@@ -221,7 +255,6 @@
     }
 
     .btn-trocar-unidade:hover { border-color: var(--accent); color: var(--accent); }
-
     .trophy-banner {
       max-width: 900px;
       width: 100%;
@@ -330,6 +363,7 @@
       transform: scale(1.08);
       border-color: var(--accent-light);
     }
+
     #nominees-view { display: none; }
 
     .top-bar { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; }
@@ -422,7 +456,9 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -433,12 +469,69 @@
     .modal-box {
       background: var(--bg-card);
       border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: clamp(1.4rem, 4vw, 2rem);
-      max-width: 440px;
+      border-radius: 16px;
+      padding: clamp(1.5rem, 4vw, 2.2rem);
+      max-width: 460px;
       width: 100%;
       text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     }
+
+    .rules-modal-box {
+      max-width: 540px;
+      text-align: left;
+      background: linear-gradient(145deg, #141824 0%, #0d1018 100%);
+    }
+
+    .rules-header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rules-header span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--accent-light);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .rules-header h3 {
+      font-family: 'Cinzel', serif;
+      color: #ffffff;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      margin-bottom: 0;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .rules-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .rules-list li strong {
+      color: var(--accent-light);
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
     .modal-box h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.3rem; }
     .modal-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.5; }
 
@@ -472,35 +565,40 @@
     🔇
   </button>
 
-  <div id="landing-view">
+  <div id="landing-view" onclick="dispararSequenciaDramatica()">
     <div class="overlay"></div>
-    <div class="dramatic-curtain"></div>
+    <div class="dramatic-curtain" id="dramatic-curtain"></div>
 
-    <div class="dramatic-intro">
+    <div class="dramatic-intro" id="dramatic-text">
       O maior evento corporativo de todos os tempos
     </div>
 
-    <div class="landing-header">
+    <div class="click-hint" id="click-hint">
+      Toque na tela para iniciar
+    </div>
+
+    <div class="landing-header" id="landing-header">
       <h1 class="landing-title">SESI SENAI AWARDS 2026</h1>
       <div class="landing-divider"></div>
     </div>
 
-    <div class="menu-container">
-      <button class="btn-marte btn-sesi" onclick="iniciarVotacao('SESI')">Voto SESI</button>
-      <button class="btn-marte btn-senai" onclick="iniciarVotacao('SENAI')">Voto SENAI</button>
+    <div class="menu-container" id="menu-container">
+      <button class="btn-marte btn-sesi" onclick="event.stopPropagation(); abrirRegras('SESI')">Voto SESI</button>
+      <button class="btn-marte btn-senai" onclick="event.stopPropagation(); abrirRegras('SENAI')">Voto SENAI</button>
     </div>
   </div>
+
   <div id="voting-app">
     <header>
       <button class="btn-trocar-unidade" onclick="voltarInicio()">← Trocar Unidade</button>
       <img 
         id="trophy-banner"
         src="SESIdestaque.png"
-        alt="Troféus SENAI e SESI - Os Melhores do Ano" 
+        alt="Troféus SENAI e SESI - Destaques do Ano" 
         class="trophy-banner"
       />
       <span class="award-badge" id="unidade-badge">Edição Oficial 2026</span>
-      <h1>OS MELHORES DO ANO</h1>
+      <h1>DESTAQUES DO ANO</h1>
     </header>
 
     <div class="container">
@@ -525,6 +623,35 @@
     </div>
   </div>
 
+  <!-- Modal de Regras -->
+  <div class="modal-overlay" id="rules-modal">
+    <div class="modal-box rules-modal-box">
+      <div class="rules-header">
+        <span id="rules-unit-tag">Unidade Selecionada</span>
+        <h3>Regras SESI SENAI AWARDS 2026</h3>
+      </div>
+      <ul class="rules-list">
+        <li>
+          <strong>1. Vote apenas nos colegas:</strong>
+          Cada pessoa vota uma vez por categoria. Não vale votar em si mesmo(a).
+        </li>
+        <li>
+          <strong>2. Voto por unidade:</strong>
+          Colaboradores do SESI votam nos do SESI. Colaboradores do SENAI votam nos do SENAI.
+        </li>
+        <li>
+          <strong>3. Sem campanha:</strong>
+          O voto é secreto e individual. Não é permitido pedir votos ou fazer combinados.
+        </li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="fecharRegras()">Voltar</button>
+        <button class="btn-confirm" onclick="aceitarRegrasEIniciar()">Li e Concordo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Voto -->
   <div class="modal-overlay" id="vote-modal">
     <div class="modal-box">
       <h3>Confirmar Voto</h3>
@@ -554,16 +681,68 @@
       }
     }
 
-    document.addEventListener('click', function iniciarNoPrimeiroClique(e) {
-      if (e.target.id === 'btn-audio') return;
+    let sequenciaIniciada = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const dramaticText = document.getElementById('dramatic-text');
+      setTimeout(() => {
+        if (!sequenciaIniciada) {
+          dramaticText.classList.add('show');
+        }
+      }, 300);
+    });
+
+    function dispararSequenciaDramatica() {
+      if (sequenciaIniciada) return;
+      sequenciaIniciada = true;
+
       if (bgMusic.paused) {
         bgMusic.play().then(() => {
           btnAudio.innerText = '🔊';
         }).catch(() => {});
       }
-      document.removeEventListener('click', iniciarNoPrimeiroClique);
-    }, { once: true });
 
+      const dramaticText = document.getElementById('dramatic-text');
+      const clickHint = document.getElementById('click-hint');
+      const curtain = document.getElementById('dramatic-curtain');
+      const header = document.getElementById('landing-header');
+      const menu = document.getElementById('menu-container');
+      const landingView = document.getElementById('landing-view');
+
+      clickHint.style.display = 'none';
+      landingView.style.cursor = 'default';
+
+      const frases = [
+        "Dia 18 de dezembro",
+        "A partir das 10h...",
+        "No balneário Paraíso dos Reis"
+      ];
+
+      let passo = 0;
+
+      function mostrarProximaFrase() {
+        dramaticText.classList.remove('show');
+
+        setTimeout(() => {
+          if (passo < frases.length) {
+            dramaticText.innerText = frases[passo];
+            dramaticText.classList.add('show');
+            passo++;
+            setTimeout(mostrarProximaFrase, 2200);
+          } else {
+            curtain.classList.add('fade-out');
+            setTimeout(() => {
+              header.classList.add('revealed');
+            }, 400);
+            setTimeout(() => {
+              menu.classList.add('revealed');
+            }, 950);
+          }
+        }, 650);
+      }
+
+      mostrarProximaFrase();
+    }
     const listaCategorias = [
       {
         titulo: 'Espírito de Equipe',
@@ -611,6 +790,7 @@
     };
 
     let unidadeAtual = null;
+    let unidadePendenteRegras = null;
     let categoriaAtual = null;
     let indicadoSelecionado = null;
     let votosRegistrados = {};
@@ -638,6 +818,27 @@
         bannerImg.src = 'SENAIdestaque.png';
       }
     }
+
+    function abrirRegras(unidade) {
+      unidadePendenteRegras = unidade;
+      aplicarTemaUnidade(unidade);
+      document.getElementById('rules-unit-tag').innerText = `Votação Oficial • Unidade ${unidade}`;
+      document.getElementById('rules-modal').style.display = 'flex';
+    }
+
+    function fecharRegras() {
+      document.getElementById('rules-modal').style.display = 'none';
+      unidadePendenteRegras = null;
+    }
+
+    function aceitarRegrasEIniciar() {
+      const unidade = unidadePendenteRegras;
+      fecharRegras();
+      if (unidade) {
+        iniciarVotacao(unidade);
+      }
+    }
+
     function iniciarVotacao(unidade) {
       unidadeAtual = unidade;
       aplicarTemaUnidade(unidade);
@@ -650,11 +851,11 @@
       voltarCategorias();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function voltarInicio() {
       document.getElementById('voting-app').style.display = 'none';
       document.getElementById('landing-view').style.display = 'flex';
     }
-
     function renderCategorias() {
       const grid = document.getElementById('categories-grid');
       grid.innerHTML = '';
